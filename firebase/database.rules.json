@@ -1,0 +1,36 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "usuarios": {
+      ".read": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')",
+      "$uid": {
+        ".read": "(auth != null && auth.uid === $uid) || (auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')",
+        ".write": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')",
+        ".validate": "newData.hasChildren(['activo','rol'])",
+        "activo": {
+          ".validate": "newData.isBoolean()"
+        },
+        "rol": {
+          ".validate": "newData.val() === 'usuario' || newData.val() === 'admin' || newData.val() === 'dispositivo'"
+        }
+      }
+    },
+    "dispensador": {
+      ".read": "((auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'dispositivo') || (auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && (root.child('usuarios').child(auth.uid).child('rol').val() === 'usuario' || root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')))",
+      ".write": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'dispositivo')",
+      "estado": {
+        "activo": {
+          ".write": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')",
+          ".validate": "newData.isBoolean()"
+        }
+      },
+      "control": {
+        ".write": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && (root.child('usuarios').child(auth.uid).child('rol').val() === 'usuario' || root.child('usuarios').child(auth.uid).child('rol').val() === 'admin')) && (data.exists()) && (data.child('ejecutar').val() === false) && (newData.child('ejecutar').val() === true) && (newData.hasChildren(['comando','bebida','ejecutar','idComando','fechaComando','fechaEnvio','solicitadoPor'])) && (newData.child('idComando').isString()) && (newData.child('idComando').val().matches(/^[0-9]{13}$/)) && (newData.child('idComando').val() !== data.child('idComando').val()) && (newData.child('fechaComando').val() === newData.child('idComando').val()) && (newData.child('fechaEnvio').isNumber()) && (newData.child('fechaEnvio').val() >= now - 10000) && (newData.child('fechaEnvio').val() <= now + 5000) && (newData.child('solicitadoPor').val() === auth.uid) && (((newData.child('comando').val() === 'STOP' && newData.child('bebida').val() === 0) || ((newData.child('comando').val() === 'SELECT' || newData.child('comando').val() === 'START') && (newData.child('bebida').val() === 1 || newData.child('bebida').val() === 2 || newData.child('bebida').val() === 3)))) && ((newData.child('comando').val() === 'STOP' || root.child('dispensador/estado/activo').val() === true)) && (newData.child('idConfirmado').val() === data.child('idConfirmado').val()) && (newData.child('resultado').val() === data.child('resultado').val()) && (newData.child('fechaConfirmacion').val() === data.child('fechaConfirmacion').val()) && (root.child('dispensador/estado/conectado').val() === true) && (root.child('dispensador/estado/ultimaConexion').val() >= now - 8000) && (root.child('dispensador/estado/ultimaConexion').val() <= now + 2000) && (newData.child('comando').val() === 'STOP' || root.child('dispensador/estado/fase').val() === 'MENU') && (newData.child('comando').val() !== 'START' || root.child('dispensador/sensores/vasoDetectado').val() === true)",
+        "$otro": {
+          ".validate": "(auth != null && root.child('usuarios').child(auth.uid).child('activo').val() === true && root.child('usuarios').child(auth.uid).child('rol').val() === 'dispositivo') || $otro === 'comando' || $otro === 'bebida' || $otro === 'ejecutar' || $otro === 'idComando' || $otro === 'fechaComando' || $otro === 'fechaEnvio' || $otro === 'solicitadoPor' || $otro === 'idConfirmado' || $otro === 'resultado' || $otro === 'fechaConfirmacion'"
+        }
+      }
+    }
+  }
+}

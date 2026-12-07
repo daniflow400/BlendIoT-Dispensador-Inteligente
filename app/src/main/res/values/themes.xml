@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.DispensadorInteligente" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#166B53</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#406D5C</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F3F6F2</item>
+        <item name="android:navigationBarColor">#F3F6F2</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F3F6F2</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

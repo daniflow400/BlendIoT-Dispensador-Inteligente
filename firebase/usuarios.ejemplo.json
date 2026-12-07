@@ -1,0 +1,14 @@
+{
+  "REEMPLAZAR_UID_DE_LA_ESP32": {
+    "rol": "dispositivo",
+    "activo": true
+  },
+  "REEMPLAZAR_UID_DEL_USUARIO_ANDROID": {
+    "rol": "usuario",
+    "activo": true
+  },
+  "REEMPLAZAR_UID_DEL_ADMINISTRADOR": {
+    "rol": "admin",
+    "activo": true
+  }
+}
